@@ -1,0 +1,43 @@
+Step 1: Download the JavaFX SDK
+	https://openjfx.io/
+	https://download2.gluonhq.com/openjfx/27/openjfx-27_windows-x64_bin-sdk.zip
+	https://download2.gluonhq.com/openjfx/27/openjfx-27_linux-x64_bin-sdk.zip
+	
+Step 2: Create a User Library in Eclipse
+	Creating a reusable library keeps you from having to re-add individual files every time you start a new project.
+	Open Eclipse and navigate to Window > Preferences. 
+	In the left menu, expand Java > Build Path and select User Libraries.
+	Click the New... button, name the library JavaFX, and click OK.
+	Select your new JavaFX library and click Add External JARs...
+	Navigate to your extracted JavaFX SDK folder, open the lib folder, select all the .jar files inside it, and click Open.
+	Click Apply and Close.
+	
+Step 3: Add JavaFX to Your Project Build Path
+	Right-click on your Java project in the Package Explorer and select Properties.
+	Choose Java Build Path from the left menu and navigate to the Libraries tab.
+	Select Modulepath (recommended for modern Java) or Classpath depending on your project structure. Click Add Library...
+	Choose User Library and click Next.
+	Check the box next to your JavaFX library and hit Finish.
+	Click Apply and Close
+	
+	module-info.java
+		module JavaAdvanced {
+			requires javafx.controls;
+			requires javafx.fxml;
+			requires javafx.graphics;
+			opens edu.mamse.john.advjava.javafx to javafx.graphics, javafx.fxml;
+		}
+		
+Step 4: Configure the VM Arguments (Crucial for Running)
+	If you try to run the application now, you will likely encounter a "JavaFX runtime components are missing" error. You must instruct the Java Virtual Machine where to find the graphics tools at runtime:
+	Right-click your Main.java class file (the one containing the public static void main method).
+	Choose Run As > Run Configurations...
+	Make sure your application is highlighted on the left side, then click the Arguments tab on the right.
+	In the VM arguments box (do not use the Program arguments box), paste the following string:
+		--module-path "PATH_TO_JAVAFX_LIB" --add-modules javafx.controls,javafx.fxml
+	CRITICAL: Replace PATH_TO_JAVAFX_LIB with the literal, absolute path to the lib folder inside your extracted JavaFX SDK.
+	Windows Example: --module-path "C:\JavaFX\javafx-sdk-21\lib" --add-modules javafx.controls,javafx.fxml
+	Mac/Linux Example: --module-path "/Users/username/Downloads/javafx-sdk-21/lib" --add-modules javafx.controls,javafx.fxml
+	Click Apply and then Run. Your JavaFX window should now launch successfully!
+	
+	
