@@ -1,2 +1,2 @@
-message = "Welcome to Django Full Stack"
+message = "Welcome to Django and Python Full Stack"
 print(message)
